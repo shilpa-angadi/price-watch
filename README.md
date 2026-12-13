@@ -1,9 +1,32 @@
 # price-watch
 
+[![CI](https://github.com/shilpa-angadi/price-watch/actions/workflows/ci.yml/badge.svg)](https://github.com/shilpa-angadi/price-watch/actions/workflows/ci.yml) [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+
 A **keyless** price-drop monitor. It scans a price history and raises two kinds of alert —
 **below a target price** and a **percent drop from the recent peak** — each *edge-triggered* and
 deduplicated, so a multi-day sale pings you once, not every day. Measured on a **labelled synthetic
 price history** so detection is a number, not a claim. No network, no API keys, deterministic.
+
+## Demo
+
+<img src="assets/demo.svg" alt="price-watch demo" width="720">
+
+```console
+$ uv run pricewatch watch
+day 20  GPU-A      below_target $801.51
+day 20  GPU-A      pct_drop     $801.51
+day 42  GPU-A      below_target $780.48
+day 42  GPU-A      pct_drop     $780.48
+day 15  Laptop-B   below_target $1,182.68
+day 15  Laptop-B   pct_drop     $1,182.68
+day 30  Phone-C    below_target $624.84
+day 30  Phone-C    pct_drop     $624.84
+day 50  Phone-C    below_target $647.32
+day 50  Phone-C    pct_drop     $647.32
+```
+
+Edge-triggered price alerts across a synthetic feed (below-target and drop-from-peak).
+
 
 ## The two alerts
 
